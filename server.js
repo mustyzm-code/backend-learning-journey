@@ -231,7 +231,10 @@ app.patch("/students/:id", authMiddleware, roleMiddleware("admin"), (req,res) =>
             message:"Student is not found"
         })
     }
-    
+    const { username, age, studentClass } = req.body;
+
+
+
 })
 app.post("/students", authMiddleware, roleMiddleware("admin"), (req,res)=> {
     const { name, age, class: studentClass } = req.body;
