@@ -217,19 +217,8 @@ app.get("/profile", authMiddleware, (req, res) => {
     }
 });
 
-export class appError extends Error{
-    constructor (message, statusCode){
-        super(message)
-        this.statusCode = statusCode
-        this.status= "fail"
-    }
-}
-
-app.get("/students/error", async (req,res,next) => {
-    next(new appError("Internal Server Error", 500))
 
 
-})
 
 
 
