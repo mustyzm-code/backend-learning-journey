@@ -402,16 +402,163 @@ app.get("/profile", authMiddleware, (req, res) => {
 });
 
 // GET STUDENTS
+
 app.get(
     "/students",
     authMiddleware,
     roleMiddleware("admin"),
     (req, res) => {
+
+        let filterStudents = [...students];
+
+        // PAGINATION
+        const page = req.query.page === undefined
+            ? 1
+            : Number(req.query.page);
+
+        const limit = req.query.limit === undefined
+            ? 10
+            : Number(req.query.limit);
+
+        // SORTING
+        const sortBy = ["name", "age", "class"].includes(
+            req.query.sortBy?.toLowerCase()
+        )
+            ? req.query.sortBy.toLowerCase()
+            : "name";
+
+        const order = ["asc", "desc"].includes(
+            req.query.order?.toLowerCase()
+        )
+            ? req.query.order.toLowerCase()
+            : "asc";
+
+        // FILTERS
+        const maxAge = req.query.maxAge;
+        const minAge = req.query.minAge;
+        const studentClass = req.query.class;
+        const age = req.query.age;
+        const name = req.query.name;
+
+        // VALIDATION
+        if (!Number.isInteger(page) || page <= 0) {
+            return res.status(400).json({
+                message: "Invalid page"
+            });
+        }
+
+        if (!Number.isInteger(limit) || limit <= 0) {
+            return res.status(400).json({
+                message: "Invalid limit"
+            });
+        }
+
+        // MAX AGE
+        if (maxAge !== undefined) {
+            const parsedMaxAge = Number(maxAge);
+
+            if (!Number.isInteger(parsedMaxAge) || parsedMaxAge <= 0) {
+                return res.status(400).json({
+                    message: "Invalid maxAge"
+                });
+            }
+
+            filterStudents = filterStudents.filter(
+                student => student.age <= parsedMaxAge
+            );
+        }
+
+        // MIN AGE
+        if (minAge !== undefined) {
+            const parsedMinAge = Number(minAge);
+
+            if (!Number.isInteger(parsedMinAge) || parsedMinAge <= 0) {
+                return res.status(400).json({
+                    message: "Invalid minAge"
+                });
+            }
+
+            filterStudents = filterStudents.filter(
+                student => student.age >= parsedMinAge
+            );
+        }
+
+        // AGE RANGE VALIDATION
+        if (
+            minAge !== undefined &&
+            maxAge !== undefined &&
+            Number(minAge) > Number(maxAge)
+        ) {
+            return res.status(400).json({
+                message: "minAge cannot be greater than maxAge"
+            });
+        }
+
+        // CLASS FILTER
+        if (studentClass && studentClass.trim()) {
+            filterStudents = filterStudents.filter(
+                student => student.class === studentClass.trim()
+            );
+        }
+
+        // EXACT AGE FILTER
+        if (age !== undefined) {
+            const parsedAge = Number(age);
+
+            if (!Number.isInteger(parsedAge) || parsedAge <= 0) {
+                return res.status(400).json({
+                    message: "Invalid age"
+                });
+            }
+
+            filterStudents = filterStudents.filter(
+                student => student.age === parsedAge
+            );
+        }
+
+        // NAME FILTER
+        if (name && name.trim()) {
+            filterStudents = filterStudents.filter(
+                student => student.name
+                    .toLowerCase()
+                    .includes(name.trim().toLowerCase())
+            );
+        }
+
+        // SORTING
+        filterStudents.sort((a, b) => {
+            if (a[sortBy] === b[sortBy]) return 0;
+
+            if (order === "asc") {
+                return a[sortBy] > b[sortBy] ? 1 : -1;
+            }
+
+            return a[sortBy] < b[sortBy] ? 1 : -1;
+        });
+
+        // PAGINATION RESULT
+        const startIndex = (page - 1) * limit;
+
+        const result = filterStudents.slice(
+            startIndex,
+            startIndex + limit
+        );
+
         return res.status(200).json({
-            students: students
+            currentPage: page,
+            limit: limit,
+            totalStudents: filterStudents.length,
+            totalPages: Math.ceil(filterStudents.length / limit),
+            sortBy: sortBy,
+            order: order,
+            students: result
         });
     }
 );
+
+
+
+
 
 // SERVER
 const PORT = process.env.PORT || 3000;
