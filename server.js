@@ -557,7 +557,15 @@ app.get(
 );
 
 
-
+//error handling
+app.use("/error", (req,res,err,next) => {
+    console.log(err.message)
+    res.status(500).json({
+        message:"Internal Server Error"
+    })})
+    app.get("/error", (req, res, next) => {
+        next(new Error("Test error"));
+    });
 
 
 // SERVER
