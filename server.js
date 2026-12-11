@@ -258,9 +258,7 @@ app.patch(
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id) || id <= 0) {
-            return res.status(400).json({
-                message: "Invalid student ID"
-            });
+            return next(new appError("Invalid ID", 400))
         }
 
         const student = students.find(
@@ -268,9 +266,7 @@ app.patch(
         );
 
         if (!student) {
-            return res.status(404).json({
-                message: "Student not found"
-            });
+            return next(new appError("Student not found", 404))
         }
 
         const { name, age } = req.body;
@@ -282,9 +278,8 @@ app.patch(
             age === undefined &&
             studentClass === undefined
         ) {
-            return res.status(400).json({
-                message: "No fields provided"
-            });
+            return next(new appError("no fields provided", 400))
+
         }
 
         // Validate name
@@ -555,17 +550,36 @@ app.get(
         });
     }
 );
+class appError extends Error{
+    constructor (message, statusCode){
+        super(message)
+        this.statusCode = statusCode
+        this.status= "fail"
+    }
+}
+
+app.get("/students/error", async (req,res,next) => {
+    next(new appError("Internal Server Error", 500))
+
+
+})
+
 
 
 //error handling
-app.use("/error", (req,res,err,next) => {
-    console.log(err.message)
-    res.status(500).json({
-        message:"Internal Server Error"
-    })})
-    app.get("/error", (req, res, next) => {
-        next(new Error("Test error"));
-    });
+app.use((err, req, res, next) => {
+    const statusCode = err.statusCode ||500
+    res.status(statusCode).json({
+        status: err.status || "error",
+        message:err.message
+
+
+    })
+
+
+})
+
+
 
 
 // SERVER
