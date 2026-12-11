@@ -1,4 +1,4 @@
-import {updateStudentById, createStudent,sortStudents, paginateStudents, filterStudents, findStudentById, removeStudentById, getAllStudents as getAllStudentsModel } from "../models/studentModels.js";
+import {updateStudentById, addStudent,sortStudents, paginateStudents, filterStudents, findStudentById, removeStudentById, getAllStudents as getAllStudentsModel } from "../models/studentModels.js";
 import { appError } from "../utils/appErrors.js";
 export const updateStudent = (req,res, next) => {
     const id = Number(req.params.id)

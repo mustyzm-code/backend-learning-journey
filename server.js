@@ -4,11 +4,12 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import router from "./routes/studentRoutes.js"
-app.use("/students", studentRoutes)
+import { authMiddleware, roleMiddleware } from "./middleware/authMiddleware.js";
 dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.use("/students", router)
 
 const users = [];
 
@@ -47,21 +48,6 @@ const logger = (req, res, next) => {
 };
 
 app.use(logger);
-
-
-
-
-// STUDENT ROUTE
-app.get(
-    "/student",
-    authMiddleware,
-    roleMiddleware("student", "admin"),
-    (req, res) => {
-        return res.status(200).json({
-            message: "Welcome student"
-        });
-    }
-);
 
 // ADMIN ROUTE
 app.get(
