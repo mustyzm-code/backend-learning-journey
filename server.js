@@ -5,12 +5,16 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import router from "./routes/studentRoutes.js"
 import { authMiddleware, roleMiddleware } from "./middleware/authMiddleware.js";
+import helmet from "helmet";
+import cors from "cors"
+import {rateLimit} from "express-rate-limit"
 dotenv.config();
-
-const app = express();
+const app = express();app.use(helmet())
+app.use(cors({
+    origin: "http://localhost:5173"
+}))
 app.use(express.json());
 app.use("/students", router)
-
 const users = [];
 
 
@@ -25,7 +29,16 @@ users.push({
 });
 
 // ROLE MIDDLEWARE
-
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        status: "error",
+        message: "Too many requests. Please try again later."
+    }
+});
 
 // LOGGER
 const logger = (req, res, next) => {
@@ -40,6 +53,7 @@ app.get(
     "/admin",
     authMiddleware,
     roleMiddleware("admin"),
+    authLimiter,
     (req, res) => {
         return res.status(200).json({
             message: "Welcome admin"
@@ -48,7 +62,7 @@ app.get(
 );
 
 // REGISTER
-app.post("/register", async (req, res) => {
+app.post("/register", authLimiter, async (req, res) => {
     try {
         const { username, password } = req.body;
 
@@ -96,7 +110,7 @@ app.post("/register", async (req, res) => {
 });
 
 // LOGIN
-app.post("/login", async (req, res) => {
+app.post("/login", authLimiter, async (req, res) => {
     try {
         const { username, password } = req.body;
 
