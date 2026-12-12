@@ -1,0 +1,15 @@
+{"level":"info","message":"Server started","timestamp":"2026-12-12T19:34:53.998Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-12T19:34:54.000Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-12T19:34:54.000Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:00.564Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:05.788Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:08.383Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:09.503Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:10.269Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:12.568Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:13.138Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:13.667Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:15.804Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:16.293Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:18.733Z"}
+{"level":"info","message":"PATCH /students/3","timestamp":"2026-12-12T19:35:20.836Z"}

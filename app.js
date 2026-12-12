@@ -8,18 +8,25 @@ import { authMiddleware, roleMiddleware } from "./middleware/authMiddleware.js";
 import helmet from "helmet";
 import cors from "cors";
 import { rateLimit } from "express-rate-limit";
-
+import logger from "./utils/logger.js";
 dotenv.config();
-
+logger.info("Server started");
+logger.warn("High memory usage");
+logger.error("Database connection failed");
 const app = express();
+app.use((req, res, next) => {
+    logger.info(`${req.method} ${req.originalUrl}`);
+    next();
+});
+app.use(express.json());
 
 app.use(helmet());
+
 
 app.use(cors({
     origin: "http://localhost:5173"
 }));
 
-app.use(express.json());
 
 app.use("/students", router);
 
@@ -48,12 +55,7 @@ const authLimiter = rateLimit({
 });
 
 // LOGGER
-const logger = (req, res, next) => {
-    console.log(req.method + " " + req.url + " Request came");
-    next();
-};
 
-app.use(logger);
 
 // ADMIN
 app.get(

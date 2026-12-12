@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "logs\\.af7fef2ac50773fb18cc73ae1af91fec6bd3fd4d-audit.json",
+    "files": [
+        {
+            "date": 1797104093996,
+            "name": "logs\\error-2026-12-12.log",
+            "hash": "fbe8c5874278ca223e4d4d7b8ed5dea51d8c28ede568145c08b73f6a55e52345"
+        }
+    ],
+    "hashType": "sha256"
+}
