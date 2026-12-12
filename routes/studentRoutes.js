@@ -16,7 +16,7 @@ import {
 } from "../controllers/studentController.js";
 
 const router = express.Router();
-
+router.get("/allstudents", authMiddleware, roleMiddleware("admin"), getAllStudents)
 // GET
 router.get(
     "/",

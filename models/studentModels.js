@@ -1,103 +1,145 @@
-import {students} from "../data/student.js"
+import pool from "../config/db.js";
 
-export const findStudentById = (id) => {
-    return students.find(student => student.id === id);
-};
-export const removeStudentById = (id) => {
-    const studentIndex = students.findIndex(
-        student => student.id === id
+export const findStudentById = async (id) => {
+    const result = await pool.query(
+        "SELECT * FROM school.students WHERE id = $1",
+        [id]
     );
-    
-    students.splice(studentIndex, 1)
+
+    return result.rows[0];
 };
-export const getAllStudents = () => {
-    return students
-}
 
-export const filterStudents = (filters) => {
-    let result = [...students];
 
-    const { minAge, maxAge, age, name, studentClass } = filters;
+export const getAllStudents = async () => {
+    const result = await pool.query(
+        "SELECT * FROM school.students ORDER BY id ASC"
+    );
+
+    return result.rows;
+};
+
+
+export const addStudent = async (studentData) => {
+    const { name, age, class_id } = studentData;
+
+    const result = await pool.query(
+        `INSERT INTO school.students (name, age, class_id)
+         VALUES ($1, $2, $3)
+         RETURNING *`,
+        [name.trim(), age, class_id]
+    );
+
+    return result.rows[0];
+};
+
+
+export const removeStudentById = async (id) => {
+    const result = await pool.query(
+        `DELETE FROM school.students
+         WHERE id = $1
+         RETURNING *`,
+        [id]
+    );
+
+    return result.rows[0];
+};
+
+
+export const updateStudentById = async (id, updateData) => {
+    const { name, age, class_id } = updateData;
+
+    const result = await pool.query(
+        `UPDATE school.students
+         SET
+            name = COALESCE($1, name),
+            age = COALESCE($2, age),
+            class_id = COALESCE($3, class_id)
+         WHERE id = $4
+         RETURNING *`,
+        [
+            name === undefined ? null : name.trim(),
+            age === undefined ? null : age,
+            class_id === undefined ? null : class_id,
+            id
+        ]
+    );
+
+    return result.rows[0];
+};
+
+
+export const getFilteredStudents = async ({
+    filters,
+    sortBy,
+    order,
+    page,
+    limit
+}) => {
+
+    const allowedColumns = ["id", "name", "age", "class_id"];
+
+    if (!allowedColumns.includes(sortBy)) {
+        throw new Error("Invalid sort column");
+    }
+
+    const direction = order === "desc" ? "DESC" : "ASC";
+
+    let query = "SELECT * FROM school.students WHERE 1=1";
+    let countQuery = "SELECT COUNT(*) FROM school.students WHERE 1=1";
+
+    const values = [];
+
+    const { minAge, maxAge, age, name, class_id } = filters;
 
     if (minAge !== undefined) {
-        result = result.filter(student => student.age >= minAge);
+        values.push(minAge);
+        query += ` AND age >= $${values.length}`;
+        countQuery += ` AND age >= $${values.length}`;
     }
 
     if (maxAge !== undefined) {
-        result = result.filter(student => student.age <= maxAge);
+        values.push(maxAge);
+        query += ` AND age <= $${values.length}`;
+        countQuery += ` AND age <= $${values.length}`;
     }
 
     if (age !== undefined) {
-        result = result.filter(student => student.age === age);
+        values.push(age);
+        query += ` AND age = $${values.length}`;
+        countQuery += ` AND age = $${values.length}`;
     }
 
-    if (studentClass?.trim()) {
-        result = result.filter(
-            student => student.class === studentClass.trim()
-        );
+    if (class_id !== undefined) {
+        values.push(class_id);
+        query += ` AND class_id = $${values.length}`;
+        countQuery += ` AND class_id = $${values.length}`;
     }
 
     if (name?.trim()) {
-        result = result.filter(
-            student => student.name.toLowerCase()
-                .includes(name.trim().toLowerCase())
-        );
+        values.push(`%${name.trim()}%`);
+        query += ` AND name ILIKE $${values.length}`;
+        countQuery += ` AND name ILIKE $${values.length}`;
     }
 
-    return result;
-};
+    const countResult = await pool.query(countQuery, values);
 
-export const sortStudents = (studentList, sortBy, order) => {
-    return [...studentList].sort((a, b) => {
-        if (a[sortBy] === b[sortBy]) return 0;
+    const totalStudents = Number(countResult.rows[0].count);
 
-        if (order === "asc") {
-            return a[sortBy] > b[sortBy] ? 1 : -1;
-        }
+    const offset = (page - 1) * limit;
 
-        return a[sortBy] < b[sortBy] ? 1 : -1;
-    });
-};
+    const paginationValues = [...values, limit, offset];
 
-export const addStudent = (studentData)=>{
-    const { name, age, class: studentClass } = studentData;
-    
-    const newStudent = {
-        id: Math.max(0, ...students.map(s => s.id)) + 1,
-        name: name.trim(),
-        age: age,
-        class: studentClass.trim()
-    };
+    query += ` ORDER BY ${sortBy} ${direction}`;
+    query += ` LIMIT $${paginationValues.length - 1}`;
+    query += ` OFFSET $${paginationValues.length}`;
 
-    students.push(newStudent);
-    return newStudent
-}
-export const paginateStudents = (studentList, page, limit) => {
-    const startIndex = (page - 1) * limit;
+    const result = await pool.query(query, paginationValues);
 
     return {
         currentPage: page,
         limit,
-        totalStudents: studentList.length,
-        totalPages: Math.ceil(studentList.length / limit),
-        students: studentList.slice(startIndex, startIndex + limit)
+        totalStudents,
+        totalPages: Math.ceil(totalStudents / limit),
+        students: result.rows
     };
-};
-
-export const updateStudentById = (id, updateData) => {
-    const student= findStudentById(id)
-    const { name, age } = updateData;
-    const studentClass = updateData.class;
-    if (name !== undefined) {
-        student.name = name.trim();
-    }
-
-    if (age !== undefined) {
-        student.age = age;
-    }
-
-    if (studentClass !== undefined) {
-        student.class = studentClass.trim();
-    }
-    return student
 };

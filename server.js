@@ -13,20 +13,6 @@ app.use("/students", router)
 
 const users = [];
 
-const students = [
-    {
-        id: 1,
-        name: "Ahmet",
-        age: 15,
-        class: "9-A"
-    },
-    {
-        id: 2,
-        name: "Mehmet",
-        age: 16,
-        class: "10-B"
-    }
-];
 
 // ADMIN
 const adminPassword = await bcrypt.hash("admin123", 10);
@@ -168,12 +154,6 @@ app.post("/login", async (req, res) => {
         });
     }
 });
-
-// PATCH STUDENT
-
-
-// CREATE STUDENT
-
 
 // PROFILE
 app.get("/profile", authMiddleware, (req, res) => {
