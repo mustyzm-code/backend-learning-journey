@@ -9,6 +9,8 @@ import helmet from "helmet";
 import cors from "cors";
 import { rateLimit } from "express-rate-limit";
 import logger from "./utils/logger.js";
+import swaggerUi from "swagger-ui-express"
+import swaggerSpec from "./config/swagger.js";
 dotenv.config();
 logger.info("Server started");
 logger.warn("High memory usage");
@@ -19,7 +21,7 @@ app.use((req, res, next) => {
     next();
 });
 app.use(express.json());
-
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(helmet());
 
 
