@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Yönetim Sistemi</title>
+</head>
+<body>
+
+    <h1>Öğrenci Yönetim Sistemi</h1>
+
+    <section>
+        <h2>Giriş Yap</h2>
+
+        <form id="loginForm">
+            <input
+                type="text"
+                id="username"
+                placeholder="Kullanıcı adı"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Şifre"
+                required
+            >
+
+            <button type="submit">Giriş Yap</button>
+        </form>            
+        <a href="register.html"><button>Kayıt Ol</button></a>
+
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Öğrenciler</h2>
+        
+        <button id="getStudentsBtn">
+            Öğrencileri Getir
+        </button>
+
+        <button id="logoutBtn">
+            Çıkış Yap
+        </button>
+
+        <pre id="result">Henüz öğrenci verisi alınmadı.</pre>
+    </section>
+
+    <script src="index.js"></script>
+
+</body>
+</html>

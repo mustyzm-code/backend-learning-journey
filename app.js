@@ -26,7 +26,7 @@ app.use(helmet());
 
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: "http://127.0.0.1:5500"
 }));
 
 
