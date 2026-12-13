@@ -1,4 +1,7 @@
 import express from "express";
+import upload from "../middleware/uploadMiddleware.js";
+
+
 
 import {
     authMiddleware,
@@ -11,10 +14,17 @@ import {
     getFilterStudents,
     getStudentById,
     createStudent,
-    updateStudent
+    updateStudent,
+    uploadPhoto
 } from "../controllers/studentController.js";
 
 const router = express.Router();
+
+router.post("/:id/profile-photo",authMiddleware, roleMiddleware("admin"), upload.single("profilePhoto"),uploadPhoto ,(req,res) => {
+
+
+})
+
 
 /**
  * @swagger

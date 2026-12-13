@@ -77,3 +77,17 @@
 {"level":"info","message":"DELETE /students/5","timestamp":"2026-12-13T10:09:02.722Z"}
 {"level":"info","message":"GET /students/allstudents","timestamp":"2026-12-13T10:09:30.571Z"}
 {"level":"info","message":"DELETE /students/4","timestamp":"2026-12-13T10:09:37.432Z"}
+{"level":"info","message":"Server started","timestamp":"2026-12-13T10:22:00.112Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-13T10:22:00.113Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-13T10:22:00.113Z"}
+{"level":"info","message":"POST /login","timestamp":"2026-12-13T10:22:18.199Z"}
+{"level":"info","message":"POST /students/3/profile-photo","timestamp":"2026-12-13T10:23:22.903Z"}
+{"level":"info","message":"POST /students/3/profile-photo","timestamp":"2026-12-13T10:24:05.769Z"}
+{"level":"info","message":"Server started","timestamp":"2026-12-13T10:31:36.330Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-13T10:31:36.331Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-13T10:31:36.331Z"}
+{"level":"info","message":"Server started","timestamp":"2026-12-13T10:31:48.642Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-13T10:31:48.643Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-13T10:31:48.643Z"}
+{"level":"info","message":"POST /students/3/profile-photo","timestamp":"2026-12-13T10:31:56.022Z"}
+{"level":"info","message":"POST /students/3/profile-photo","timestamp":"2026-12-13T10:32:00.130Z"}

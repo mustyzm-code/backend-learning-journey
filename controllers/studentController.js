@@ -6,10 +6,31 @@ import {
     getAllStudents as getAllStudentsModel,
     getFilteredStudents
 } from "../models/studentModels.js";
-
+import upload from "../middleware/uploadMiddleware.js";
 import { appError } from "../utils/appErrors.js";
 
+export const uploadPhoto =async (req,res) => {
+   try{
+    if (!req.file){
+        res.status(400).json({
+            message:"Fotoğraf Yüklenmedi"
+        })
+    }
 
+    res.status(200).json({
+        message:"Profile upload is succesful",
+        filename: req.file.filename,
+        path: req.file.path
+    })
+
+   } 
+
+   catch(err){
+    res.status(500).json({
+        message:err.message
+    })
+   }
+}
 export const updateStudent = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
