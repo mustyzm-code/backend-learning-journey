@@ -41,6 +41,52 @@ catch(err){
 }
 }
 
+async function profile(event){
+    event.preventDefault()
+    try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Önce giriş yapmalısın!");
+            return;
+        }
+    
+        const response = await fetch(`${API_URL}/profile`, {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            if (response.status === 401) {
+                alert("Oturum geçersiz veya süresi dolmuş!");
+            }
+            else {
+                alert(data.message || "Bir hata oluştu!");
+            }
+
+            return;
+        }
+
+        document.getElementById("result").textContent =
+            JSON.stringify(data, null, 4);
+    }
+
+    catch (error) {
+
+        console.error("Profil Hatası:", error);
+        alert("Sunucuya bağlanılamadı!");
+
+    }
+}
+
+
 
 // LOGIN
 async function login(event) {
@@ -167,10 +213,15 @@ const registerForm = document.getElementById("registerForm");
 const loginForm = document.getElementById("loginForm");
 const getStudentsBtn = document.getElementById("getStudentsBtn");
 const logoutBtn = document.getElementById("logoutBtn");
-
+const getProfile = document.getElementById("getProfile")
 if (registerForm) {
     registerForm.addEventListener("submit", register);
 }
+
+if(getProfile){
+    getProfile.addEventListener("click", profile)
+}
+
 
 if (loginForm) {
     loginForm.addEventListener("submit", login);

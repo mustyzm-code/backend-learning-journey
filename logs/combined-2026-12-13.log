@@ -180,3 +180,6 @@
 {"level":"info","message":"GET /api-docs/favicon-32x32.png","timestamp":"2026-12-13T13:28:51.754Z"}
 {"level":"info","message":"POST /students","timestamp":"2026-12-13T13:29:05.158Z"}
 {"level":"info","message":"POST /students","timestamp":"2026-12-13T13:29:06.885Z"}
+{"level":"info","message":"Server started","timestamp":"2026-12-13T18:33:54.496Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-13T18:33:54.497Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-13T18:33:54.497Z"}
