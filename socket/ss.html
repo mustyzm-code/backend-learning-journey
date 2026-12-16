@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Chat</title>
+</head>
+<body>
+
+    <input type="text" id="message" placeholder="Mesaj yaz">
+    <button onclick="sendMessage()">Gönder</button>
+
+    <ul id="messages"></ul>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io("http://localhost:3000");
+        if (!socket) {
+            alert("Sunucuya Bağlanılamadı.")
+        }
+        function sendMessage() {
+            const message = document.getElementById("message").value;
+            socket.emit("message", message);
+        }
+
+        socket.on("message", (data) => {
+            const li = document.createElement("li");
+            li.textContent = data + " Gelen Mesaj";
+            document.getElementById("messages").appendChild(li);
+        });
+    </script>
+
+</body>
+</html>

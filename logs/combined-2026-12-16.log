@@ -1,0 +1,6 @@
+{"level":"info","message":"Server started","timestamp":"2026-12-15T21:01:45.600Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-15T21:01:45.601Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-15T21:01:45.601Z"}
+{"level":"info","message":"Server started","timestamp":"2026-12-16T13:32:46.998Z"}
+{"level":"warn","message":"High memory usage","timestamp":"2026-12-16T13:32:46.999Z"}
+{"level":"error","message":"Database connection failed","timestamp":"2026-12-16T13:32:46.999Z"}
